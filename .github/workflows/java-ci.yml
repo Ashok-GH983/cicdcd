@@ -1,0 +1,25 @@
+name: Java Basics CI
+on:
+  workflow_dispatch:
+
+jobs:
+  build-and-run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compile Java programs
+        run: |
+          mkdir -p out
+          javac -d out src/*.java
+      - name: Run Java programs
+        run: |
+          for program in HelloWorld Addition EvenOdd PrimeNumber Factorial; do
+            echo "Running $program"
+            java -cp out "$program"
+          done

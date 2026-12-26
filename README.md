@@ -1,0 +1,1 @@
+# Java CI/CD Basics\n\nUpload the files to a GitHub repository. Open Actions → Java Basics CI → Run workflow. The workflow compiles and runs all five programs on an Ubuntu runner with Java 17. This is CI practice; no deployment is configured.\n
